@@ -1,5 +1,14 @@
 <div class="container container-narrow py-5">
-  <h2 class="mb-4 fw-semibold">Flight Board</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-semibold mb-0">Flight Board</h2>
+
+  <button
+    class="btn btn-sm btn-outline-secondary"
+    data-bs-toggle="modal"
+    data-bs-target="#addFlightModal">
+    Add Flight
+  </button>
+</div>
 
   <!-- Filters -->
   <div class="btn-group mb-4" role="group">
@@ -22,6 +31,75 @@
         *ngIf="selectedFlight"
         [flight]="selectedFlight">
       </app-flight-detail>
+    </div>
+  </div>
+</div>
+<div
+  class="modal fade"
+  id="addFlightModal"
+  tabindex="-1"
+  aria-hidden="true">
+
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <form [formGroup]="flightForm" (ngSubmit)="addFlight()">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Add Flight</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal">
+          </button>
+        </div>
+
+        <div class="modal-body">
+
+          <div class="mb-3">
+            <label class="form-label">Flight Number</label>
+            <input class="form-control" formControlName="number" maxlength="4">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Origin</label>
+            <input class="form-control" formControlName="origin">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Destination</label>
+            <input class="form-control" formControlName="destination">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" formControlName="status">
+              <option>On Time</option>
+              <option>Delayed</option>
+              <option>Cancelled</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            data-bs-dismiss="modal"
+            [disabled]="flightForm.invalid">
+            Add Flight
+          </button>
+        </div>
+
+      </form>
     </div>
   </div>
 </div>
