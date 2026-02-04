@@ -1,16 +1,27 @@
-<h2>Flight Board</h2>
+<div class="container container-narrow py-5">
+  <h2 class="mb-4 fw-semibold">Flight Board</h2>
 
-<button (click)="filter('All')">All</button>
-<button (click)="filter('On Time')">On Time</button>
-<button (click)="filter('Delayed')">Delayed</button>
-<button (click)="filter('Cancelled')">Cancelled</button>
+  <!-- Filters -->
+  <div class="btn-group mb-4" role="group">
+    <button class="btn btn-outline-secondary" (click)="filter('All')">All</button>
+    <button class="btn btn-outline-secondary" (click)="filter('On Time')">On Time</button>
+    <button class="btn btn-outline-secondary" (click)="filter('Delayed')">Delayed</button>
+    <button class="btn btn-outline-secondary" (click)="filter('Cancelled')">Cancelled</button>
+  </div>
 
-<app-flight-list
-  [flights]="flights$ | async"
-  (select)="selectFlight($event)">
-</app-flight-list>
+  <div class="row g-4">
+    <div class="col-md-7">
+      <app-flight-list
+        [flights]="flights$ | async"
+        (select)="selectFlight($event)">
+      </app-flight-list>
+    </div>
 
-<app-flight-detail
-  *ngIf="selectedFlight"
-  [flight]="selectedFlight">
-</app-flight-detail>
+    <div class="col-md-5">
+      <app-flight-detail
+        *ngIf="selectedFlight"
+        [flight]="selectedFlight">
+      </app-flight-detail>
+    </div>
+  </div>
+</div>

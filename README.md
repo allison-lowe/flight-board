@@ -1,27 +1,47 @@
-# FlightBoard
+# Flight Board (Angular Demo)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.3.5.
+A small Angular application demonstrating clean component boundaries, reactive data flow, and performance-aware defaults.
 
-## Development server
+The goal of this project is not feature completeness or visual polish, but clarity: how data moves through an Angular application, how responsibilities are separated, and how the UI remains predictable and easy to reason about.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## What This Demonstrates
 
-## Code scaffolding
+- Feature-level module organization
+- Smart (container) vs presentational components
+- Observable-driven data flow using RxJS
+- Performance-aware defaults (`OnPush`, `trackBy`, `async` pipe)
+- Simple UI composition using Bootstrap primitives
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Architecture Overview
 
-## Build
+- `FlightsComponent` acts as the container:
+  - Fetches flight data
+  - Manages filtering and selection
+- `FlightListComponent` renders a selectable list
+- `FlightDetailComponent` displays read-only details
+- `FlightService` encapsulates data access
+- Mock data is loaded from a static JSON file
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Design Approach
 
-## Running unit tests
+Styling intentionally avoids heavy theming or custom components.
+Bootstrap is used for spacing, layout, and hierarchy, aiming for a calm,
+editorial feel—similar to internal airline tools or Notion-style interfaces.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+A light/dark mode toggle is included to demonstrate global UI state handled
+without introducing unnecessary complexity.
 
-## Running end-to-end tests
+## Tradeoffs & Omissions
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- No backend API (static JSON for clarity)
+- No global state library (NgRx would be overkill at this scale)
+- No authentication or routing complexity
 
-## Further help
+In a production application, this feature would likely be lazy-loaded,
+backed by an API, and integrated with shared state and route resolvers.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Running the App
+
+```bash
+npm install
+ng serve

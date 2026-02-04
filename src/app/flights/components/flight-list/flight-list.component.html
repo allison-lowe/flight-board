@@ -1,7 +1,25 @@
-<ul>
-  <li
+<div class="list-group">
+  <button
+    type="button"
+    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
     *ngFor="let flight of flights; trackBy: trackById"
     (click)="select.emit(flight)">
-    {{ flight.number }} — {{ flight.origin }} → {{ flight.destination }} ({{ flight.status }})
-  </li>
-</ul>
+
+    <div>
+      <div class="fw-semibold">{{ flight.number }}</div>
+      <small class="text-muted">
+        {{ flight.origin }} → {{ flight.destination }}
+      </small>
+    </div>
+
+    <span
+      class="badge rounded-pill"
+      [ngClass]="{
+        'bg-success': flight.status === 'On Time',
+        'bg-warning text-dark': flight.status === 'Delayed',
+        'bg-danger': flight.status === 'Cancelled'
+      }">
+      {{ flight.status }}
+    </span>
+  </button>
+</div>

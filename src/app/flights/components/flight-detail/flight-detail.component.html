@@ -1,5 +1,19 @@
-<h3>Flight Details</h3>
-<p>Flight: {{ flight.number }}</p>
-<p>From: {{ flight.origin }}</p>
-<p>To: {{ flight.destination }}</p>
-<p>Status: {{ flight.status }}</p>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Flight Details</h5>
+
+    <dl class="row mb-0">
+      <dt class="col-sm-4 text-muted">Flight</dt>
+      <dd class="col-sm-8">{{ flight.number }}</dd>
+
+      <dt class="col-sm-4 text-muted">From</dt>
+      <dd class="col-sm-8">{{ flight.origin }}</dd>
+
+      <dt class="col-sm-4 text-muted">To</dt>
+      <dd class="col-sm-8">{{ flight.destination }}</dd>
+
+      <dt class="col-sm-4 text-muted">Status</dt>
+      <dd class="col-sm-8">{{ flight.status }}</dd>
+    </dl>
+  </div>
+</div>
