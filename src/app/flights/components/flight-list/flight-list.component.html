@@ -1,0 +1,7 @@
+<ul>
+  <li
+    *ngFor="let flight of flights; trackBy: trackById"
+    (click)="select.emit(flight)">
+    {{ flight.number }} — {{ flight.origin }} → {{ flight.destination }} ({{ flight.status }})
+  </li>
+</ul>

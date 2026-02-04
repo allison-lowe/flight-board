@@ -1,0 +1,16 @@
+<h2>Flight Board</h2>
+
+<button (click)="filter('All')">All</button>
+<button (click)="filter('On Time')">On Time</button>
+<button (click)="filter('Delayed')">Delayed</button>
+<button (click)="filter('Cancelled')">Cancelled</button>
+
+<app-flight-list
+  [flights]="flights$ | async"
+  (select)="selectFlight($event)">
+</app-flight-list>
+
+<app-flight-detail
+  *ngIf="selectedFlight"
+  [flight]="selectedFlight">
+</app-flight-detail>

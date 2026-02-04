@@ -1,0 +1,5 @@
+[
+  { "id": 1, "number": "AA101", "origin": "PHX", "destination": "DFW", "status": "On Time" },
+  { "id": 2, "number": "AA202", "origin": "LAX", "destination": "JFK", "status": "Delayed" },
+  { "id": 3, "number": "AA303", "origin": "ORD", "destination": "MIA", "status": "Cancelled" }
+]
